@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仓库管理系统 - 数据展示</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- 顶部导航栏 -->
+        <header class="header">
+            <div class="header-content">
+                <h1>仓库管理系统</h1>
+                <div class="header-actions">
+                    <span class="username">欢迎, <span id="currentUser">用户</span></span>
+                    <button id="logoutBtn" class="btn-logout">退出登录</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 统计卡片 -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <h3 id="totalItems">0</h3>
+                        <p>物品总数</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <h3 id="totalQuantity">0</h3>
+                        <p>总库存量</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏷️</div>
+                    <div class="stat-info">
+                        <h3 id="totalCategories">0</h3>
+                        <p>物品类别</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 数据表格区域 -->
+            <div class="table-section">
+                <div class="section-header">
+                    <h2>仓库物品列表</h2>
+                    <button id="refreshBtn" class="btn-refresh">刷新数据</button>
+                </div>
+                <div class="table-container">
+                    <table id="itemsTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>物品名称</th>
+                                <th>物品编码</th>
+                                <th>类别</th>
+                                <th>数量</th>
+                                <th>单位</th>
+                                <th>存放位置</th>
+                                <th>RFID标签</th>
+                                <th>状态</th>
+                                <th>更新时间</th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsTableBody">
+                            <tr>
+                                <td colspan="10" class="loading">加载中...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
